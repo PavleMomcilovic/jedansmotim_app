@@ -1,0 +1,496 @@
+{
+  "id": "f006ac5b-77a4-4d22-9971-3aa299f3f405",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.korisnici": {
+      "name": "korisnici",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ime": {
+          "name": "ime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lozinka_hash": {
+          "name": "lozinka_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uloga": {
+          "name": "uloga",
+          "type": "uloga",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'UCESNIK'"
+        },
+        "napravljeno_u": {
+          "name": "napravljeno_u",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "korisnici_email_unique": {
+          "name": "korisnici_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kvizovi": {
+      "name": "kvizovi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum": {
+          "name": "datum",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lokacija": {
+          "name": "lokacija",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "humanitarna_svrha": {
+          "name": "humanitarna_svrha",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "status_kviza",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PLANIRAN'"
+        },
+        "max_clanova": {
+          "name": "max_clanova",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 6
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.rezultati": {
+      "name": "rezultati",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ucesce_id": {
+          "name": "ucesce_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "runda_id": {
+          "name": "runda_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bodovi": {
+          "name": "bodovi",
+          "type": "numeric(6, 1)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "rezultati_ucesce_id_ucesca_id_fk": {
+          "name": "rezultati_ucesce_id_ucesca_id_fk",
+          "tableFrom": "rezultati",
+          "tableTo": "ucesca",
+          "columnsFrom": [
+            "ucesce_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "rezultati_runda_id_runde_id_fk": {
+          "name": "rezultati_runda_id_runde_id_fk",
+          "tableFrom": "rezultati",
+          "tableTo": "runde",
+          "columnsFrom": [
+            "runda_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "rezultati_ucesce_id_runda_id_unique": {
+          "name": "rezultati_ucesce_id_runda_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "ucesce_id",
+            "runda_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.runde": {
+      "name": "runde",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kviz_id": {
+          "name": "kviz_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "redni_broj": {
+          "name": "redni_broj",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tip": {
+          "name": "tip",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "max_bodova": {
+          "name": "max_bodova",
+          "type": "numeric(6, 1)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "runde_kviz_id_kvizovi_id_fk": {
+          "name": "runde_kviz_id_kvizovi_id_fk",
+          "tableFrom": "runde",
+          "tableTo": "kvizovi",
+          "columnsFrom": [
+            "kviz_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "runde_kviz_id_redni_broj_unique": {
+          "name": "runde_kviz_id_redni_broj_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "kviz_id",
+            "redni_broj"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.timovi": {
+      "name": "timovi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kapiten_id": {
+          "name": "kapiten_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "timovi_kapiten_id_korisnici_id_fk": {
+          "name": "timovi_kapiten_id_korisnici_id_fk",
+          "tableFrom": "timovi",
+          "tableTo": "korisnici",
+          "columnsFrom": [
+            "kapiten_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "timovi_naziv_unique": {
+          "name": "timovi_naziv_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "naziv"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ucesca": {
+      "name": "ucesca",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kviz_id": {
+          "name": "kviz_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tim_id": {
+          "name": "tim_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prijavio_id": {
+          "name": "prijavio_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "broj_clanova": {
+          "name": "broj_clanova",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kontakt_telefon": {
+          "name": "kontakt_telefon",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "saglasnost_foto": {
+          "name": "saglasnost_foto",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "status": {
+          "name": "status",
+          "type": "status_prijave",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NA_CEKANJU'"
+        },
+        "napravljeno_u": {
+          "name": "napravljeno_u",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ucesca_kviz_id_kvizovi_id_fk": {
+          "name": "ucesca_kviz_id_kvizovi_id_fk",
+          "tableFrom": "ucesca",
+          "tableTo": "kvizovi",
+          "columnsFrom": [
+            "kviz_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "ucesca_tim_id_timovi_id_fk": {
+          "name": "ucesca_tim_id_timovi_id_fk",
+          "tableFrom": "ucesca",
+          "tableTo": "timovi",
+          "columnsFrom": [
+            "tim_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ucesca_prijavio_id_korisnici_id_fk": {
+          "name": "ucesca_prijavio_id_korisnici_id_fk",
+          "tableFrom": "ucesca",
+          "tableTo": "korisnici",
+          "columnsFrom": [
+            "prijavio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ucesca_kviz_id_tim_id_unique": {
+          "name": "ucesca_kviz_id_tim_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "kviz_id",
+            "tim_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.status_kviza": {
+      "name": "status_kviza",
+      "schema": "public",
+      "values": [
+        "PLANIRAN",
+        "PRIJAVE_OTVORENE",
+        "U_TOKU",
+        "ZAVRSEN"
+      ]
+    },
+    "public.status_prijave": {
+      "name": "status_prijave",
+      "schema": "public",
+      "values": [
+        "NA_CEKANJU",
+        "POTVRDJENA",
+        "OTKAZANA"
+      ]
+    },
+    "public.uloga": {
+      "name": "uloga",
+      "schema": "public",
+      "values": [
+        "ADMIN",
+        "ORGANIZATOR",
+        "UCESNIK"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
