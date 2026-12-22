@@ -13,6 +13,8 @@ export const statusPrijaveEnum = pgEnum("status_prijave", [
   "NA_CEKANJU", "POTVRDJENA", "OTKAZANA",
 ]);
 
+export const tipRundeEnum = pgEnum("tip_runde", ["BLIC", "STANDARDNA"]);
+
 export const korisnici = pgTable("korisnici", {
   id: uuid("id").primaryKey().defaultRandom(),
   ime: varchar("ime", { length: 100 }).notNull(),
@@ -56,7 +58,8 @@ export const runde = pgTable("runde", {
   kvizId: uuid("kviz_id").notNull().references(() => kvizovi.id, { onDelete: "cascade" }),
   redniBroj: integer("redni_broj").notNull(),
   naziv: varchar("naziv", { length: 100 }).notNull(),
-  tip: varchar("tip", { length: 50 }),
+  opis: text("opis"),
+  tip: tipRundeEnum("tip").notNull().default("STANDARDNA"),
   maxBodova: numeric("max_bodova", { precision: 6, scale: 1 }).notNull(),
 }, (t) => [unique().on(t.kvizId, t.redniBroj)]);
 

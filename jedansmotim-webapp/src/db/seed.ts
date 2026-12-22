@@ -33,10 +33,13 @@ await db.transaction(async (tx) => {
   ]).onConflictDoNothing();
 
   await tx.insert(runde).values([
-    { id: id(30), kvizId: id(20), redniBroj: 1, naziv: "Opšte znanje", tip: "Standardna", maxBodova: "20" },
-    { id: id(31), kvizId: id(20), redniBroj: 2, naziv: "Blic", tip: "Blic", maxBodova: "10" },
-    { id: id(32), kvizId: id(20), redniBroj: 3, naziv: "Sve ili ništa", tip: "Sve ili ništa", maxBodova: "15" },
-  ]).onConflictDoNothing();
+  { id: id(30), kvizId: id(20), redniBroj: 1, naziv: "Opšte znanje", tip: "STANDARDNA",
+    opis: "Pitanja iz različitih oblasti, bez ograničenja u vremenu.", maxBodova: "20" },
+  { id: id(31), kvizId: id(20), redniBroj: 2, naziv: "Blic", tip: "BLIC",
+    opis: "Brza pitanja, odgovor se daje u roku od nekoliko sekundi.", maxBodova: "10" },
+  { id: id(32), kvizId: id(20), redniBroj: 3, naziv: "Sve ili ništa", tip: "STANDARDNA",
+    opis: "Ekipa osvaja poene samo ako tačno odgovori na sva pitanja runde.", maxBodova: "15" },
+]).onConflictDoNothing();
 
   await tx.insert(ucesca).values([
     { id: id(40), kvizId: id(20), timId: id(10), prijavioId: id(3), brojClanova: 4, kontaktTelefon: "0601234567", saglasnostFoto: true, status: "POTVRDJENA" },
